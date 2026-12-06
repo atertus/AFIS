@@ -1,0 +1,47 @@
+[
+ {
+  "id": "shoe_08",
+  "brand": "Nike",
+  "condition": "2_good"
+ },
+ {
+  "id": "shoe_09",
+  "brand": "Nike",
+  "condition": "3_worn"
+ },
+ {
+  "id": "shoe_10",
+  "brand": "Fila",
+  "condition": "4_damaged"
+ },
+ {
+  "id": "shoe_13",
+  "brand": "Hoka",
+  "condition": "2_good"
+ },
+ {
+  "id": "shoe_18",
+  "brand": "Asics",
+  "condition": "3_worn"
+ },
+ {
+  "id": "shoe_19",
+  "brand": "Nike",
+  "condition": "4_damaged"
+ },
+ {
+  "id": "shoe_24",
+  "brand": "Brooks",
+  "condition": "1_like_new"
+ },
+ {
+  "id": "shoe_28",
+  "brand": "Asics",
+  "condition": "2_good"
+ },
+ {
+  "id": "shoe_29",
+  "brand": "Nike",
+  "condition": "2_good"
+ }
+]

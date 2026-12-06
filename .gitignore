@@ -63,3 +63,8 @@ node_modules/
 # ---- Reports: may show rig photos or results ----
 /Shoe_Scanner_*.pdf
 *.log
+
+# ---- ...but the nine models on the public demo page are kept ----
+!dashboard/demo/public/models/*.glb
+!dashboard/demo/public/thumbs/*.png
+dashboard/dist-demo/

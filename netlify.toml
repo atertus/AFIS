@@ -1,0 +1,8 @@
+# Publishes only the view-only demo page (dashboard/demo), never the rest of the repository.
+[build]
+  base = "dashboard"
+  command = "npm run build:demo"
+  publish = "dist-demo"
+
+[build.environment]
+  NODE_VERSION = "22"
