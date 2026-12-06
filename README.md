@@ -76,11 +76,11 @@ It reads `store/`, which is not in this repository, so it starts empty. Add a pr
 ### 3D models (Windows PC with an NVIDIA card)
 One-time setup, in PowerShell with Python 3.11 installed. It downloads about 13 GB of AI models, plus PyTorch:
 ```
-powershell -ExecutionPolicy Bypass -File .\classmate_3d\setup.ps1 -Weights All
+powershell -ExecutionPolicy Bypass -File .\3d\setup.ps1 -Weights All
 ```
 Then, for a scan in the dashboard:
 ```
-.\classmate_3d\work\.venv\Scripts\python.exe shoe_pipeline.py models-3d <capture_id>
+.\3d\work\.venv\Scripts\python.exe shoe_pipeline.py models-3d <capture_id>
 ```
 - Tested on an RTX 4060 with 8 GB.
 - Only shoes seen from all 4 sides get a model. Sides no camera saw are invented by the AI.
@@ -98,7 +98,7 @@ Then, for a scan in the dashboard:
 | `shoe_scanner.ipynb` | Example notebook |
 | `shoe_pipeline.py` | Watched-folder service with a local database; also starts the 3D step |
 | `shoe_dashboard.py`, `dashboard/` | The dashboard's web server and its pages |
-| `shoe_3d.py`, `classmate_3d/` | 3D models of scanned shoes |
+| `shoe_3d.py`, `3d/` | 3D models of scanned shoes |
 | `station_bridge.py` | Reads captures from the Atlas scan station |
 | `shoe_errors.py` | `ShoeError`, raised for problems you can fix |
 | `brands.txt` | Brands to recognise, one per line. Keep it to brands that actually arrive: a long list lowers accuracy |
@@ -116,6 +116,6 @@ Photos stay on the local disk and are excluded by `.gitignore`:
 - **Dashboard data and 3D models:** `store/` and every `.glb`.
 
 ## Credits
-- `classmate_3d/`: 3D pipeline by justinzhar, see [classmate_3d/CREDIT.md](classmate_3d/CREDIT.md).
+- `3d/`: 3D pipeline by justinzhar, see [3d/CREDIT.md](3d/CREDIT.md).
 - `dashboard/`: pages by amirakhmetbekov, see [dashboard/CREDIT.md](dashboard/CREDIT.md).
 - 3D shapes: Tencent Hunyuan3D-2, under the Tencent Hunyuan Community License.

@@ -52,10 +52,10 @@ pipeline_config.json
 # ---- Made by the 3D step: models of rig shoes (same NDA as the photos) and its big downloads ----
 *.glb
 *.safetensors
-classmate_3d/work/*
-!classmate_3d/work/generate-mini-footwear.py
-!classmate_3d/work/run_windows.py
-!classmate_3d/work/paint-runtime/
+3d/work/*
+!3d/work/generate-mini-footwear.py
+!3d/work/run_windows.py
+!3d/work/paint-runtime/
 
 # ---- Dashboard: packages come back with `npm install`; dist/ (the built pages) is kept ----
 node_modules/

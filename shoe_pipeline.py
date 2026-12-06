@@ -97,10 +97,10 @@ DEFAULTS = {
     "station_dir": None,
     "station_camera_map": None,                # null = station_bridge.DEFAULT_CAMERA_MAP
     # Textured 3D model of every shoe for its listing, with the classmate's pipeline
-    # (classmate_3d/, Hunyuan3D-2, needs an NVIDIA GPU; see shoe_3d.py). It runs after
+    # (3d/, Hunyuan3D-2, needs an NVIDIA GPU; see shoe_3d.py). It runs after
     # the scan, when watch has no new capture waiting, so it never slows the scanning.
     "make_3d": False,
-    "runtime_3d": None,                        # installed runtime folder; null = classmate_3d/work
+    "runtime_3d": None,                        # installed runtime folder; null = 3d/work
 }
 NAME = re.compile(r"^(?P<cam>[A-Za-z]+\d+)_(?P<stamp>\d{8}_\d{6})\.(?P<ext>jpe?g|png|json)$", re.I)
 

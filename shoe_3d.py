@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 shoe_3d.py - a textured 3D model of every scanned shoe, for its listing (a view the
-buyer can turn around), made with the classmate's pipeline in classmate_3d/
+buyer can turn around), made with the classmate's pipeline in 3d/
 (3d-Shoe-Model-and-Classifier by justinzhar, used with permission).
 
 One method, the one that gives listing-ready models:
@@ -31,8 +31,8 @@ Results come back into the scan: shoes/shoe_XX/model.glb, model_3d.json, and the
 columns model_3d, model_3d_ready, model_3d_flags in report.csv and results.json.
 His working files stay in <scan>/model3d/ (references, review sheets, logs).
 
-Setup on the GPU computer (Windows, NVIDIA GPU, Python 3.11; see classmate_3d/README.md):
-  cd classmate_3d;  .\\setup.ps1 -Weights All
+Setup on the GPU computer (Windows, NVIDIA GPU, Python 3.11; see 3d/README.md):
+  cd 3d;  .\\setup.ps1 -Weights All
 His README also explains reusing an installed runtime folder: pass it as --runtime.
 Read the Tencent Hunyuan Community License before using the models.
 
@@ -58,7 +58,7 @@ from PIL import Image
 from shoe_errors import ShoeError
 
 HERE = Path(__file__).resolve().parent
-CLASSMATE = HERE / "classmate_3d"                  # his repository, unchanged
+CLASSMATE = HERE / "3d"                  # his repository, unchanged
 BATCH_SCRIPTS = CLASSMATE / "outputs" / "batch"
 PREVIEW_WIDTH = 1600                               # his table's coordinates are on 1600-px-wide previews
 CAMERAS = ("gige2", "gige1", "gige3", "cam0", "cam1")
@@ -233,8 +233,8 @@ def find_python(runtime):
               runtime / ".venv" / "bin" / "python"):
         if p.is_file():
             return p
-    raise ShoeError(f"No 3D runtime in {runtime}: run classmate_3d/setup.ps1 first, or pass --runtime "
-                    "with an installed runtime folder (see classmate_3d/README.md).")
+    raise ShoeError(f"No 3D runtime in {runtime}: run 3d/setup.ps1 first, or pass --runtime "
+                    "with an installed runtime folder (see 3d/README.md).")
 
 
 SIDE_TO_TOP_DEGREES = 99       # a shoe's direction in gige2 minus in gige1 (27 shoes of 20261117_123006: 74-116)
@@ -337,7 +337,7 @@ class Phases:
     """Runs his batch scripts the way his run.ps1 does, from Python (so the shoe
     pipeline can call it), with the same folders and environment settings."""
     def __init__(self, batch, capture, runtime=None, python=None, log=print):
-        # absolute: his scripts run from classmate_3d/, not from the folder we were started in
+        # absolute: his scripts run from 3d/, not from the folder we were started in
         self.batch, self.capture = Path(batch).absolute(), Path(capture).absolute()
         self.runtime = Path(runtime).absolute() if runtime else CLASSMATE / "work"
         self.python = Path(python) if python else find_python(self.runtime)
@@ -650,7 +650,7 @@ def main():
     p.add_argument("--scan", required=True)
     p.add_argument("--images", help="the capture's camera photos (default: <scan>/raw)")
     p.add_argument("--only", nargs="+")
-    p.add_argument("--runtime", help="installed runtime folder (default: classmate_3d/work)")
+    p.add_argument("--runtime", help="installed runtime folder (default: 3d/work)")
     p.add_argument("--cutouts", help="folder with shoes/<slot>/<view>.png cut-outs, such as scan_sam2 "
                                      "(default: <scan>/cutouts, if it is there)")
     p = sub.add_parser("table")
