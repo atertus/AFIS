@@ -1,0 +1,65 @@
+# ---- Python / notebooks ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ---- Photos and data: kept on disk, never uploaded ----
+# Rig captures may be covered by the Atlas AI NDA; web condition photos belong
+# to their owners; UT Zappos50K is for academic, non-commercial use only.
+*.jpg
+*.jpeg
+*.jfif
+*.png
+*.bmp
+*.webp
+*.zip
+5cameratest/
+capture_*/
+scan_*/
+photos/
+condition_photos/
+rig_crops/
+rig_labelled/
+rig_graded/
+zappos_labelled/
+catalogue/
+calib_lens/
+calib_table/
+calib_empty/
+rig_demo/
+results.json
+
+# pipeline: incoming photos, the local database, and settings that may hold a dashboard address
+inbox/
+store/
+store_backup*/
+pipeline_config.json
+
+# ---- Models: only the two small trained heads are kept ----
+*.npz
+!brand.npz
+!condition.npz
+
+# ---- ...but the calibration kit's own pictures are part of the project ----
+!calibration_kit/
+!calibration_kit/**
+
+# raw batches named by date (e.g. 20261123/)
+20[0-9][0-9][0-9][0-9][0-9][0-9]/
+
+# ---- Made by the 3D step: models of rig shoes (same NDA as the photos) and its big downloads ----
+*.glb
+*.safetensors
+classmate_3d/work/*
+!classmate_3d/work/generate-mini-footwear.py
+!classmate_3d/work/run_windows.py
+!classmate_3d/work/paint-runtime/
+
+# ---- Dashboard: packages come back with `npm install`; dist/ (the built pages) is kept ----
+node_modules/
+
+# ---- Reports: may show rig photos or results ----
+/Shoe_Scanner_*.pdf
+*.log
